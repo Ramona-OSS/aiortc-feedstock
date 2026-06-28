@@ -1,7 +1,7 @@
-From 4d6177e074cf3061348aac6e9839aadbe4f0dfb0 Mon Sep 17 00:00:00 2001
+From 7d246f196247e8e72a32ff596cc413f0926350b0 Mon Sep 17 00:00:00 2001
 From: Mark Harfouche <mark.harfouche@gmail.com>
 Date: Sat, 20 Jun 2026 22:28:02 -0400
-Subject: [PATCH 5/5] Cap ICE reflexive/relay gather timeout (avoid 5s stall)
+Subject: [PATCH 3/5] Cap ICE reflexive/relay gather timeout (avoid 5s stall)
 
 aioice gathers srflx/relay candidates from every local interface and waits
 ALL_COMPLETED up to a hardcoded 5s. An interface that can't reach the
@@ -13,9 +13,6 @@ Subclass aioice.Connection in RTCIceGatherer to cap get_component_candidates
 with a shorter, configurable timeout (AIORTC_ICE_GATHER_TIMEOUT, default 1.0s).
 Verified on a host with a tailscale interface: gather drops from 5.00s to the
 configured timeout while still collecting the working srflx candidate.
----
- src/aiortc/rtcicetransport.py | 28 +++++++++++++++++++++++++++-
- 1 file changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/src/aiortc/rtcicetransport.py b/src/aiortc/rtcicetransport.py
 index 9af4b07..7cc104d 100644
