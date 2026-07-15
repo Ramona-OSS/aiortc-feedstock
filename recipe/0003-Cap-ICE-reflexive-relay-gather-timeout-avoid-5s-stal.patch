@@ -1,4 +1,4 @@
-From 7d246f196247e8e72a32ff596cc413f0926350b0 Mon Sep 17 00:00:00 2001
+From 5221e5f2c6beefb0d415240b8d15f746e5727221 Mon Sep 17 00:00:00 2001
 From: Mark Harfouche <mark.harfouche@gmail.com>
 Date: Sat, 20 Jun 2026 22:28:02 -0400
 Subject: [PATCH 3/5] Cap ICE reflexive/relay gather timeout (avoid 5s stall)
@@ -13,9 +13,12 @@ Subclass aioice.Connection in RTCIceGatherer to cap get_component_candidates
 with a shorter, configurable timeout (AIORTC_ICE_GATHER_TIMEOUT, default 1.0s).
 Verified on a host with a tailscale interface: gather drops from 5.00s to the
 configured timeout while still collecting the working srflx candidate.
+---
+ src/aiortc/rtcicetransport.py | 28 +++++++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/src/aiortc/rtcicetransport.py b/src/aiortc/rtcicetransport.py
-index 9af4b07..7cc104d 100644
+index 45c6c3c..ed176e6 100644
 --- a/src/aiortc/rtcicetransport.py
 +++ b/src/aiortc/rtcicetransport.py
 @@ -1,5 +1,6 @@
@@ -61,11 +64,11 @@ index 9af4b07..7cc104d 100644
              iceServers = self.getDefaultIceServers()
          ice_kwargs = connection_kwargs(iceServers)
  
--        self._connection = Connection(ice_controlling=False, **ice_kwargs)
-+        self._connection = _ShortGatherConnection(ice_controlling=False, **ice_kwargs)
-         self._remote_candidates_end = False
-         self.__state = "new"
- 
+-        self._connection = Connection(
++        self._connection = _ShortGatherConnection(
+             ice_controlling=False,
+             local_username=local_username,
+             local_password=local_password,
 -- 
 2.54.0
 

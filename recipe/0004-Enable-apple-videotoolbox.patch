@@ -1,8 +1,12 @@
-From 1c5755f4c6b7b0b02a9cd6821bf9cae4e4c47481 Mon Sep 17 00:00:00 2001
+From c9200d2e951093409fac9b96ee3cde2b90aeee03 Mon Sep 17 00:00:00 2001
 From: Mark Harfouche <mark.harfouche@gmail.com>
 Date: Sun, 28 Jun 2026 15:05:31 -0400
 Subject: [PATCH 4/5] Enable apple  videotoolbox
 
+---
+ src/aiortc/codecs/h264.py | 37 +++++++++++++++++++++++++++++++++-
+ src/aiortc/codecs/hevc.py | 42 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 76 insertions(+), 3 deletions(-)
 
 diff --git a/src/aiortc/codecs/h264.py b/src/aiortc/codecs/h264.py
 index ab2eb06..527e095 100644

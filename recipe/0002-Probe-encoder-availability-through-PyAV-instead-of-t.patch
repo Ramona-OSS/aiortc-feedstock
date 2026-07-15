@@ -1,4 +1,4 @@
-From 3cfafa03ed3c65c0fb1860e46767ccffa4961143 Mon Sep 17 00:00:00 2001
+From 499a5716ce6e4bd5ae6e5b561ce9dca9ad0d62af Mon Sep 17 00:00:00 2001
 From: Mark Harfouche <mark.harfouche@gmail.com>
 Date: Sun, 28 Jun 2026 15:19:48 -0400
 Subject: [PATCH 2/5] Probe encoder availability through PyAV instead of the
@@ -23,6 +23,9 @@ Benefits:
 Tries yuv420p then nv12 so both software and hardware (qsv/nvenc/
 videotoolbox) encoders validate. Result remains memoised via lru_cache.
 </details>
+---
+ src/aiortc/codecs/_ffmpeg_test_encoder.py | 85 +++++++++++------------
+ 1 file changed, 41 insertions(+), 44 deletions(-)
 
 diff --git a/src/aiortc/codecs/_ffmpeg_test_encoder.py b/src/aiortc/codecs/_ffmpeg_test_encoder.py
 index 4b4e452..dd1f682 100644
