@@ -1,7 +1,7 @@
-From 2ebf175bf3084e285dafca0e30907f5e1fffb2db Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mark Harfouche <mark.harfouche@gmail.com>
 Date: Tue, 15 Sep 2026 22:33:39 -0400
-Subject: [PATCH 8/8] Improve defaults for apple video encoder
+Subject: [PATCH 20/21] Improve defaults for apple video encoder
 
 ---
  src/aiortc/codecs/h264.py | 76 ++++++++++++++++++++++++++++++---------
@@ -114,6 +114,3 @@ index 1c6a02d..1c5d7f8 100644
  
      @property
      def encoder(self) -> Optional[str]:
--- 
-2.55.0
-

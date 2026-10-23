@@ -1,7 +1,8 @@
-From 9b0d93d6fcb5f434030cb9680310ae8f97b4faea Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Mark Harfouche <mark.harfouche@gmail.com>
 Date: Tue, 18 Aug 2026 18:24:59 -0400
-Subject: [PATCH 6/8] Carry a frame's declared colour onto the encoder context
+Subject: [PATCH 18/21] Carry a frame's declared colour onto the encoder
+ context
 
 A VideoFrame can declare its matrix, range, primaries and transfer, but nothing
 was done with them. An encoder writes its colour signalling from the codec
@@ -130,6 +131,3 @@ index 30f1661..f646731 100644
                  # codec_profile may be None (e.g. VideoToolbox); skip the
                  # assignment so the encoder chooses the profile itself.
                  if self.codec_profile is not None:
--- 
-2.55.0
-
